@@ -16,7 +16,7 @@ if (new Set(topics.map(({ id }) => id)).size !== topics.length) {
   errors.push("topic ids are not unique");
 }
 
-for (const { id, title, answer, points, origin, source, table } of topics) {
+for (const { id, title, answer, points, origin, source, table, graph } of topics) {
   const sentences = [...segmenter.segment(answer)].length;
   if (sentences < MIN_SENTENCES || sentences > MAX_SENTENCES) {
     errors.push(`${id}: answer has ${sentences} sentences`);
@@ -24,6 +24,9 @@ for (const { id, title, answer, points, origin, source, table } of topics) {
   if (!title || !source || !points.length) errors.push(`${id}: missing title, source or points`);
   if (!ORIGINS.includes(origin)) errors.push(`${id}: unknown origin "${origin}"`);
   if (table?.rows.some((row) => row.length !== table.head.length)) errors.push(`${id}: uneven table`);
+  if (graph?.edges.some(({ from, to }) => !graph.nodes[from - 1] || !graph.nodes[to - 1])) {
+    errors.push(`${id}: graph edge without a node`);
+  }
 }
 
 if (errors.length) {

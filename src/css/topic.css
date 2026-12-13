@@ -41,6 +41,46 @@
   margin-bottom: 0.4rem;
 }
 
+.graph {
+  margin: 1.5rem 0 0;
+}
+
+.graph__drawing {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  fill: var(--ink);
+  font-size: 15px;
+}
+
+.graph__node {
+  fill: var(--page);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.graph__edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.graph__arrow,
+.graph__edge-label {
+  fill: var(--accent);
+}
+
+.graph__edge-label,
+.graph__number {
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.graph figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .formulas {
   margin: 1.5rem 0 0;
   padding: 0.9rem 1.1rem;

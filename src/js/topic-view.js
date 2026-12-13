@@ -1,4 +1,5 @@
 import { el } from "./dom.js";
+import { renderGraph } from "./graph.js";
 
 const ORIGIN_NOTES = {
   partial: ["Čiastočne doplnené.", " Prednáška má k téme len schému alebo krátke body, zvyšok je zo všeobecných znalostí."],
@@ -44,6 +45,12 @@ export function topicHeader(topic) {
 export function topicBody(topic) {
   return [
     el("p", { className: "topic__answer" }, topic.answer),
+    topic.graph && el(
+      "figure",
+      { className: "graph" },
+      renderGraph(topic.graph),
+      el("figcaption", {}, "Krúžky sú uzly (n), šípky sú hrany (e)."),
+    ),
     topic.formulas && el("ul", { className: "formulas" }, topic.formulas.map((text) => el("li", {}, text))),
     topic.table && renderTable(topic.table),
     el("h2", {}, "V bodoch"),

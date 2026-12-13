@@ -145,9 +145,17 @@ export default {
       origin: "slides",
       source: "MSP - 1, s. 27",
       answer: "Sekvencia je postupnosť príkazov, ktoré sa vykonajú jeden za druhým bez rozhodovania. Jej graf toku riadenia tvoria v najjednoduchšom prípade dva uzly spojené jednou hranou. Po dosadení do vzorca dostaneme zložitosť 1. Znamená to, že programom vedie iba jedna nezávislá cesta. Pridaním ďalšieho príkazu pribudne jeden uzol aj jedna hrana, takže výsledok sa nezmení. Aj dlhá sekvencia má preto zložitosť 1 a na jej pokrytie stačí jeden testovací prípad. Je to najnižšia možná hodnota.",
+      graph: {
+        height: 120,
+        description: "Graf sekvencie: uzol 1 (prvý príkaz) je jednou hranou spojený s uzlom 2 (druhý príkaz).",
+        nodes: [
+          { x: 130, y: 50, label: "prvý príkaz" },
+          { x: 370, y: 50, label: "druhý príkaz" },
+        ],
+        edges: [{ from: 1, to: 2, label: "e₁" }],
+      },
       formulas: ["e = 1, n = 2, p = 1", "V(G) = 1 − 2 + 2 = 1"],
       points: [
-        ["Graf", "○ → ○"],
         ["Nezávislé cesty", "1"],
         ["Poučenie", "dĺžka programu a jeho cyklomatická zložitosť sú dve rôzne vlastnosti"],
       ],
@@ -158,6 +166,22 @@ export default {
       origin: "slides",
       source: "MSP - 1, s. 27",
       answer: "Vetvenie if-then-else rozdelí tok riadenia podľa podmienky na dve vetvy. Graf má štyri uzly, a to podmienku, vetvu then, vetvu else a miesto spojenia. Spájajú ich štyri hrany. Po dosadení do vzorca vyjde zložitosť 2. Programom teda vedú dve nezávislé cesty, jedna cez každú vetvu. Na pokrytie oboch vetiev potrebujeme aspoň dva testovacie prípady. Každé ďalšie jednoduché vetvenie zvýši zložitosť o 1.",
+      graph: {
+        height: 240,
+        description: "Graf vetvenia: z podmienky vedie hrana do vetvy then a hrana do vetvy else, obe vetvy sa stretnú v uzle spojenia.",
+        nodes: [
+          { x: 80, y: 115, label: "podmienka" },
+          { x: 250, y: 45, label: "then" },
+          { x: 250, y: 185, label: "else" },
+          { x: 420, y: 115, label: "spojenie" },
+        ],
+        edges: [
+          { from: 1, to: 2, label: "e₁ áno", labelDy: -14 },
+          { from: 1, to: 3, label: "e₂ nie", labelDy: 24 },
+          { from: 2, to: 4, label: "e₃", labelDy: -14 },
+          { from: 3, to: 4, label: "e₄", labelDy: 24 },
+        ],
+      },
       formulas: ["e = 4, n = 4, p = 1", "V(G) = 4 − 4 + 2 = 2"],
       points: [
         ["Cesta 1", "podmienka platí, vykoná sa then"],
@@ -171,6 +195,20 @@ export default {
       origin: "slides",
       source: "MSP - 1, s. 27",
       answer: "Cyklus while opakuje svoje telo, kým platí podmienka. Jeho graf má tri uzly, a to podmienku, telo cyklu a pokračovanie za cyklom. Hrany sú tiež tri, z podmienky do tela, z tela späť do podmienky a z podmienky von z cyklu. Po dosadení do vzorca vyjde zložitosť 2, rovnako ako pri vetvení. Dôvodom je, že cyklus obsahuje jedno binárne rozhodnutie. Nezávislé cesty sú dve, jedna telo obíde a druhá ním prejde. Počet opakovaní hodnotu metriky nemení, no pri testovaní je vhodné overiť nula, jedno aj viac opakovaní.",
+      graph: {
+        height: 230,
+        description: "Graf cyklu while: z podmienky vedie hrana do tela cyklu, z tela späť do podmienky a z podmienky von do pokračovania za cyklom.",
+        nodes: [
+          { x: 120, y: 110, label: "podmienka", labelX: 92, labelY: 115, anchor: "end" },
+          { x: 270, y: 110, label: "telo cyklu", labelX: 298, labelY: 115, anchor: "start" },
+          { x: 430, y: 110, label: "za cyklom", labelY: 78 },
+        ],
+        edges: [
+          { from: 1, to: 2, label: "e₁ áno" },
+          { from: 2, to: 1, via: [195, 10], label: "e₂ späť" },
+          { from: 1, to: 3, via: [275, 265], label: "e₃ nie", labelDy: 22 },
+        ],
+      },
       formulas: ["e = 3, n = 3, p = 1", "V(G) = 3 − 3 + 2 = 2"],
       points: [
         ["Cesta 1", "podmienka hneď neplatí, telo sa nevykoná"],
