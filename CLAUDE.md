@@ -16,6 +16,7 @@ Static study app for the oral exam in software project management (MSP). It cont
 - `src/js/main.js` – entry point and hash routing
 - `src/js/sidebar.js` – topic list, search and progress
 - `src/js/learn.js` / `quiz.js` – the two modes
+- `src/js/overview.js` – comparison table page of a category
 - `src/js/topic-view.js` – shared topic rendering
 - `src/js/graph.js` – control flow graphs drawn as SVG
 - `src/js/progress.js` – known/repeat marks, stored in localStorage
@@ -27,6 +28,7 @@ Static study app for the oral exam in software project management (MSP). It cont
 Topic shape: `id`, `title`, `origin`, `source`, `answer`, `points`, optional `graph`, `formulas` and `table`. Graph edges refer to nodes by their 1-based number. A point is a string or a `[term, text]` pair.
 
 - Topic numbers are generated in `src/data/index.js` from the display order; do not write them into titles.
+- A category may have an `overview` (see `models-overview.js`): an unnumbered comparison page, not part of the 70 topics or the quiz.
 - Keep topic titles exactly as in the official exam list.
 - `answer` must have 5–10 sentences.
 - `origin`: `slides` (covered by lectures), `partial` (lectures have only a diagram or short notes), `general` (not from the lectures). Never mark supplemented content as `slides`.

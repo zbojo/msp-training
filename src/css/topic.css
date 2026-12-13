@@ -159,3 +159,38 @@
     display: inline-block;
   }
 }
+
+/* Comparison table */
+.topic--wide {
+  max-width: 74rem;
+}
+
+.overview {
+  min-width: 52rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.overview th:first-child {
+  position: sticky;
+  left: 0;
+  width: 9.5rem;
+  background: var(--page);
+}
+
+.overview .overview__group th {
+  position: static;
+  padding-top: 1.5rem;
+  color: var(--accent);
+}
+
+.overview__group span {
+  position: sticky;
+  left: 0;
+}
+
+@media (max-width: 800px) {
+  .overview th:first-child {
+    width: 7rem;
+  }
+}

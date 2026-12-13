@@ -33,3 +33,8 @@ export const categories = orderedCategories.map((category) => ({
 }));
 
 export const topics = categories.flatMap((category) => category.topics);
+
+// Comparison pages are not exam topics, so they have no number.
+export const overviews = categories
+  .filter((category) => category.overview)
+  .map((category) => ({ ...category.overview, category: category.title }));

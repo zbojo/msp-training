@@ -29,19 +29,35 @@ function topicItem(topic, currentId) {
   return el("li", {}, link);
 }
 
+function overviewItem({ id, title }, currentId) {
+  const link = el("a", { className: "group__overview", href: `#/prehlad/${id}` }, title);
+  if (id === currentId) link.setAttribute("aria-current", "page");
+  return el("li", {}, link);
+}
+
 export function renderSidebar(query, currentId) {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   const matches = (topic) => words.every((word) => searchIndex.get(topic.id).includes(word));
+  const matchesOverview = ({ title }) => words.every((word) => normalize(title).includes(word));
 
   const groups = categories
-    .map((category) => ({ ...category, topics: category.topics.filter(matches) }))
-    .filter((category) => category.topics.length > 0)
+    .map((category) => ({
+      ...category,
+      topics: category.topics.filter(matches),
+      overview: category.overview && matchesOverview(category.overview) && category.overview,
+    }))
+    .filter((category) => category.topics.length > 0 || category.overview)
     .map((category) =>
       el(
         "section",
         { className: "group" },
         el("h2", {}, category.title),
-        el("ul", {}, category.topics.map((topic) => topicItem(topic, currentId))),
+        el(
+          "ul",
+          {},
+          category.topics.map((topic) => topicItem(topic, currentId)),
+          category.overview && overviewItem(category.overview, currentId),
+        ),
       ),
     );
 

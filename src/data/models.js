@@ -1,6 +1,9 @@
+import overview from "./models-overview.js";
+
 export default {
   id: "modely",
   title: "Modely vývoja",
+  overview,
   topics: [
     {
       id: "code-and-fix",

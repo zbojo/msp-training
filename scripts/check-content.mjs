@@ -1,5 +1,5 @@
 // Validates study content; run before every deployment.
-import { topics } from "../src/data/index.js";
+import { overviews, topics } from "../src/data/index.js";
 
 const EXPECTED_TOPICS = 70;
 const MIN_SENTENCES = 5;
@@ -26,6 +26,14 @@ for (const { id, title, answer, points, origin, source, table, graph } of topics
   if (table?.rows.some((row) => row.length !== table.head.length)) errors.push(`${id}: uneven table`);
   if (graph?.edges.some(({ from, to }) => !graph.nodes[from - 1] || !graph.nodes[to - 1])) {
     errors.push(`${id}: graph edge without a node`);
+  }
+}
+
+const topicIds = new Set(topics.map(({ id }) => id));
+for (const { id, head, groups } of overviews) {
+  for (const [topicId, ...cells] of groups.flatMap(({ rows }) => rows)) {
+    if (!topicIds.has(topicId)) errors.push(`${id}: unknown topic "${topicId}"`);
+    if (cells.length !== head.length) errors.push(`${id}: uneven row "${topicId}"`);
   }
 }
 

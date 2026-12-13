@@ -126,6 +126,11 @@
   flex: 1;
 }
 
+.group .group__overview {
+  padding-left: 2.6rem;
+  color: var(--accent);
+}
+
 .status {
   flex: none;
   color: var(--accent);
