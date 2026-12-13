@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Vypracované otázky na ústnu skúšku z manažmentu softvérových projektov.">
+  <meta name="color-scheme" content="light dark">
+  <title>MSP tréning</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/topic.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="topbar__title" href="#/">MSP tréning</a>
+    <nav class="modes" aria-label="Režim">
+      <a href="#/" data-mode-link="learn">Učenie</a>
+      <a href="#/skusanie" data-mode-link="quiz">Skúšanie</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Zoznam tém">
+      <div class="sidebar__tools">
+        <input type="search" id="search" placeholder="Hľadať v témach" aria-label="Hľadať v témach" autocomplete="off">
+        <p class="progress">
+          <span id="progress-text"></span>
+          <button type="button" class="link-button" id="reset-button">Vynulovať</button>
+        </p>
+      </div>
+      <nav id="topic-list" aria-label="Témy"></nav>
+    </aside>
+    <main id="content" tabindex="-1"></main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

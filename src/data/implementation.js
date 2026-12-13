@@ -1,0 +1,61 @@
+export default {
+  id: "implementacia",
+  title: "Návrh, implementácia a zmeny",
+  topics: [
+    {
+      id: "manazment-implementacie",
+      title: "Manažment návrhu a implementácie",
+      origin: "slides",
+      source: "MSP - 8, s. 2–7 a 17–20",
+      answer: "Manažment návrhu a implementácie riadi premenu špecifikácie na fungujúci softvér. Zahŕňa návrh systému, návrh modulov, kódovanie a integráciu. Návrh systému určí architektúru a zodpovednosti modulov a stále sa opiera o sledovanie požiadaviek. Návrh modulov podrobne opisuje malé podsystémy, ich rozhrania a obmedzenia. Kód sa píše alebo generuje, ukladá v systéme na správu verzií a overuje. Pri integrácii sa moduly spoja do celku a skontroluje sa ich konfigurácia a spolupráca. Manažér popritom rozdeľuje prácu, sleduje postup a kvalitu a riadi ľudí, techniku aj peniaze.",
+      points: [
+        ["Návrh systému", "architektúra, moduly, rozhrania"],
+        ["Návrh modulu", "názov, zodpovednosť, spolupracovníci, návod na integráciu"],
+        ["Kódovanie", "generovanie (MDA) alebo písanie, verzie, verifikácia"],
+        ["Integrácia", "spojenie modulov, konfigurácie, verifikácia"],
+        ["Zdroje", "ľudia, softvér, hardvér, peniaze"],
+      ],
+    },
+    {
+      id: "kvalita-implementacie",
+      title: "Zabezpečenie kvality vo fázach návrhu a implementácie",
+      origin: "slides",
+      source: "MSP - 8, s. 8; MSP - 1, s. 24 a 29",
+      answer: "V týchto fázach sa kvalita zabezpečuje najmä verifikáciou, ktorá odpovedá na otázku, či produkt vytvárame správne. Inšpekcia kontroluje proces a revízia jeho výstupy, napríklad návrh alebo kód. Simulácia napodobňuje činnosť systému v rôznych prostrediach a prednáška ju označuje aj ako testovanie programátorom. Zistené nedostatky sa odstránia korekciou dokumentu, kódu alebo procesu. Pomáha aj statická analýza, ktorá nájde nedosiahnuteľný kód, prázdne cykly či nadbytočné deklarácie. Sledovať možno metriky, napríklad cyklomatickú zložitosť do hodnoty 10. Aj overovaný vývoj má limity a nezaručí bezchybnosť. Dokumentácia z tejto fázy je vstupom pre testovanie.",
+      points: [
+        ["Verifikácia", "„Are we building the product right?“"],
+        ["Inšpekcia", "kontrola procesu"],
+        ["Revízia", "kontrola výstupov procesu"],
+        ["Simulácia", "správanie systému v rôznych prostrediach"],
+        ["Korekcia", "zmena procesu alebo dokumentu"],
+      ],
+    },
+    {
+      id: "dokumentacia-implementacie",
+      title: "Dokumentácia návrhu a implementácie",
+      origin: "slides",
+      source: "MSP - 8, s. 8–15",
+      answer: "Dokumentácia návrhu a implementácie vysvetľuje, ako je systém postavený a prečo. Slúži programátorom, testerom aj ľuďom, ktorí budú systém udržiavať. Má vizuálnu a textovú podobu a vytvára sa podľa šablón. Štruktúru zachytáva diagram tried, správanie sekvenčný diagram a rozmiestnenie na hardvéri diagram nasadenia. Dokumentáciou je aj samotný zdrojový kód a komentáre v ňom, či už je písaný ručne, alebo generovaný. Agilné prístupy jej prikladajú menší význam a uprednostňujú fungujúci softvér. Aj tak musí zostať aktuálna, lebo zastaraný dokument zavádza a tvorí zlý základ testovania.",
+      points: [
+        ["Diagram tried", "triedy, atribúty, operácie, vzťahy"],
+        ["Sekvenčný diagram", "poradie správ medzi objektmi"],
+        ["Diagram nasadenia", "uzly, zariadenia a artefakty na nich"],
+        ["Ďalšie formy", "CRC karty, formálne metódy, text, tabuľky"],
+        ["Zdrojový kód", "výrečné názvy a komentáre"],
+      ],
+    },
+    {
+      id: "zmeny-evolucia",
+      title: "Ako na zmeny a evolúciu?",
+      origin: "partial",
+      source: "MSP - 7, s. 17; MSP - 8, s. 16; MSP - 4 (msp.pdf), s. 23",
+      answer: "Zmeny sú prirodzenou súčasťou projektu, preto ich netreba zakazovať, ale riadiť. Jednoduchšou formou sú korekcie, ktoré odstraňujú zistené chyby. Evolúcia znamená ďalší rozvoj produktu a vychádza z vlastného hodnotenia tímu alebo z miery akceptácie a spätnej väzby zákazníkov. Každá požiadavka na zmenu sa má zaznamenať, posúdiť z hľadiska dopadu, ceny a rizika a potom schváliť alebo zamietnuť. Schválená zmena sa premietne do všetkých súvisiacich dokumentov aj kódu a overí sa retestom a regresnými testami. Počas vývoja je nevyhnutná správa verzií a riadenie vydaní. Prednáška preto kladie otázku, či manažment znamená tvorbu nového, alebo evolúciu existujúceho.",
+      points: [
+        ["Postup", "požiadavka → analýza dopadu → rozhodnutie → realizácia → overenie → vydanie"],
+        ["Verziovanie", "história zmien, vetvy, návrat k staršej verzii"],
+        ["Release engineering", "zostavenie, označenie a distribúcia vydania"],
+        ["Zdroje evolúcie", "sebahodnotenie, akceptácia, spätná väzba zákazníkov"],
+      ],
+    },
+  ],
+};

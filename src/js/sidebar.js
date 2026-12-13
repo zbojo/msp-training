@@ -1,0 +1,53 @@
+import { categories, topics } from "../data/index.js";
+import { el } from "./dom.js";
+import { getStatus, KNOWN, UNKNOWN } from "./progress.js";
+
+const STATUS_LABELS = { [KNOWN]: "viem", [UNKNOWN]: "opakovať" };
+
+// Ignores case and diacritics.
+function normalize(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+const searchIndex = new Map(
+  topics.map((topic) => [
+    topic.id,
+    normalize([topic.title, topic.answer, ...topic.points.flat()].join(" ")),
+  ]),
+);
+
+function topicItem(topic, currentId) {
+  const status = getStatus(topic.id);
+  const link = el(
+    "a",
+    { href: `#/tema/${topic.id}` },
+    el("span", {}, topic.title),
+    status && el("span", { className: `status status--${status}` }, STATUS_LABELS[status]),
+  );
+  if (topic.id === currentId) link.setAttribute("aria-current", "page");
+  return el("li", {}, link);
+}
+
+export function renderSidebar(query, currentId) {
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const matches = (topic) => words.every((word) => searchIndex.get(topic.id).includes(word));
+
+  const groups = categories
+    .map((category) => ({ ...category, topics: category.topics.filter(matches) }))
+    .filter((category) => category.topics.length > 0)
+    .map((category) =>
+      el(
+        "section",
+        { className: "group" },
+        el("h2", {}, category.title),
+        el("ul", {}, category.topics.map((topic) => topicItem(topic, currentId))),
+      ),
+    );
+
+  document.getElementById("topic-list").replaceChildren(
+    ...(groups.length ? groups : [el("p", { className: "empty" }, "Žiadna téma nezodpovedá hľadaniu.")]),
+  );
+
+  const known = topics.filter((topic) => getStatus(topic.id) === KNOWN).length;
+  document.getElementById("progress-text").textContent = `Viem ${known} z ${topics.length}`;
+}
