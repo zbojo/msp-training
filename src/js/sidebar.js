@@ -21,7 +21,8 @@ function topicItem(topic, currentId) {
   const link = el(
     "a",
     { href: `#/tema/${topic.id}` },
-    el("span", {}, topic.title),
+    el("span", { className: "group__number" }, `${topic.number}.`),
+    el("span", { className: "group__title" }, topic.title),
     status && el("span", { className: `status status--${status}` }, STATUS_LABELS[status]),
   );
   if (topic.id === currentId) link.setAttribute("aria-current", "page");

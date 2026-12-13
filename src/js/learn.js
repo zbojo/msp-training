@@ -19,7 +19,7 @@ function statusButton(topic, status, label, onChange) {
 }
 
 function pagerLink(topic, label) {
-  return topic && el("a", { href: `#/tema/${topic.id}` }, `${label}: ${topic.title}`);
+  return topic && el("a", { href: `#/tema/${topic.id}` }, `${label}: ${topic.number}. ${topic.title}`);
 }
 
 export function renderLearn(id, onProgress) {

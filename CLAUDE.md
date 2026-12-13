@@ -25,6 +25,7 @@ Static study app for the oral exam in software project management (MSP). It cont
 
 Topic shape: `id`, `title`, `origin`, `source`, `answer`, `points`, optional `formulas` and `table`. A point is a string or a `[term, text]` pair.
 
+- Topic numbers are generated in `src/data/index.js` from the display order; do not write them into titles.
 - Keep topic titles exactly as in the official exam list.
 - `answer` must have 5–10 sentences.
 - `origin`: `slides` (covered by lectures), `partial` (lectures have only a diagram or short notes), `general` (not from the lectures). Never mark supplemented content as `slides`.

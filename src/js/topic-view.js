@@ -37,7 +37,7 @@ function renderOrigin({ origin, source }) {
 export function topicHeader(topic) {
   return [
     el("p", { className: "topic__category" }, topic.category),
-    el("h1", {}, topic.title),
+    el("h1", {}, `${topic.number}. ${topic.title}`),
   ];
 }
 

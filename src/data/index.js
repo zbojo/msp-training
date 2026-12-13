@@ -8,7 +8,7 @@ import testing from "./testing.js";
 import evaluation from "./evaluation.js";
 import itil from "./itil.js";
 
-export const categories = [
+const orderedCategories = [
   metrics,
   estimation,
   models,
@@ -20,6 +20,16 @@ export const categories = [
   itil,
 ];
 
-export const topics = categories.flatMap((category) =>
-  category.topics.map((topic) => ({ ...topic, category: category.title })),
-);
+// Topics are numbered continuously across categories.
+let lastNumber = 0;
+
+export const categories = orderedCategories.map((category) => ({
+  ...category,
+  topics: category.topics.map((topic) => ({
+    ...topic,
+    number: (lastNumber += 1),
+    category: category.title,
+  })),
+}));
+
+export const topics = categories.flatMap((category) => category.topics);

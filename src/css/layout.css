@@ -97,7 +97,6 @@
 
 .group a {
   display: flex;
-  justify-content: space-between;
   gap: 0.5rem;
   padding: 0.4rem 0.5rem;
   border-radius: 4px;
@@ -113,6 +112,18 @@
 .group a[aria-current] {
   background: var(--selected);
   font-weight: 600;
+}
+
+.group__number {
+  flex: none;
+  width: 1.6rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.group__title {
+  flex: 1;
 }
 
 .status {
