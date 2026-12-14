@@ -16,6 +16,12 @@ const searchIndex = new Map(
   ]),
 );
 
+// Accepts "12", "12." and "#12"; other numbers fall back to text search.
+function findByNumber(query) {
+  const number = Number(query.trim().match(/^#?(\d+)\.?$/)?.[1]);
+  return topics.find((topic) => topic.number === number);
+}
+
 function topicItem(topic, currentId) {
   const status = getStatus(topic.id);
   const link = el(
@@ -37,8 +43,11 @@ function overviewItem({ id, title }, currentId) {
 
 export function renderSidebar(query, currentId) {
   const words = normalize(query).split(/\s+/).filter(Boolean);
-  const matches = (topic) => words.every((word) => searchIndex.get(topic.id).includes(word));
-  const matchesOverview = ({ title }) => words.every((word) => normalize(title).includes(word));
+  const numbered = findByNumber(query);
+  const matches = (topic) =>
+    numbered ? topic === numbered : words.every((word) => searchIndex.get(topic.id).includes(word));
+  const matchesOverview = ({ title }) =>
+    !numbered && words.every((word) => normalize(title).includes(word));
 
   const groups = categories
     .map((category) => ({
