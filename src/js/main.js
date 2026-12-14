@@ -1,4 +1,4 @@
-import { overviews, topics } from "../data/index.js";
+import { mainList, orderedList, overviews } from "../data/index.js";
 import { renderLearn } from "./learn.js";
 import { renderOverview } from "./overview.js";
 import { resetProgress } from "./progress.js";
@@ -8,26 +8,29 @@ import { renderSidebar } from "./sidebar.js";
 const content = document.getElementById("content");
 const search = document.getElementById("search");
 
-// Routes: #/ (home), #/tema/<id>, #/prehlad/<id>, #/skusanie
+// Routes: #/ (home), #/tema/<id>, #/prehlad/<id>, #/zoradenie[/<id>], #/skusanie
 function parseRoute() {
   const [, page, id] = location.hash.split("/");
-  if (page === "skusanie") return { mode: "quiz", view: "topic" };
+  if (page === "skusanie") return { mode: "quiz", view: "topic", list: mainList };
   const overview = page === "prehlad" && overviews.find((item) => item.id === id);
-  if (overview) return { mode: "learn", view: "topic", id, overview };
-  const isTopic = page === "tema" && topics.some((topic) => topic.id === id);
+  if (overview) return { mode: "learn", view: "topic", list: mainList, id, overview };
+  const isOrdering = page === "zoradenie";
+  const mode = isOrdering ? "ordering" : "learn";
+  const list = isOrdering ? orderedList : mainList;
+  const isTopic = (isOrdering || page === "tema") && list.topics.some((topic) => topic.id === id);
   return isTopic
-    ? { mode: "learn", view: "topic", id }
-    : { mode: "learn", view: "home", id: topics[0].id };
+    ? { mode, view: "topic", list, id }
+    : { mode, view: "home", list, id: list.topics[0].id };
 }
 
 function updateSidebar() {
-  const { mode, id } = parseRoute();
-  renderSidebar(search.value, mode === "learn" ? id : undefined);
+  const { list, id } = parseRoute();
+  renderSidebar(list, search.value, id);
 }
 
-function renderContent({ mode, id, overview }) {
+function renderContent({ mode, list, id, overview }) {
   if (mode === "quiz") return renderQuiz(updateSidebar);
-  return overview ? renderOverview(overview) : renderLearn(id, updateSidebar);
+  return overview ? renderOverview(overview) : renderLearn(list, id, updateSidebar);
 }
 
 function render() {

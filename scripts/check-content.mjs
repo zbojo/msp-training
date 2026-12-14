@@ -1,5 +1,6 @@
 // Validates study content; run before every deployment.
-import { overviews, topics } from "../src/data/index.js";
+import { orderedList, overviews, topics } from "../src/data/index.js";
+import ordering from "../src/data/ordering.js";
 
 const EXPECTED_TOPICS = 70;
 const MIN_SENTENCES = 5;
@@ -37,8 +38,14 @@ for (const { id, head, groups } of overviews) {
   }
 }
 
+const orderedIds = ordering.flatMap(([ids]) => ids);
+for (const id of orderedIds) {
+  if (!topicIds.has(id)) errors.push(`ordering: unknown topic "${id}"`);
+}
+if (new Set(orderedIds).size !== orderedIds.length) errors.push("ordering: repeated topic");
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`${topics.length} topics OK`);
+console.log(`${topics.length} topics OK, ${orderedList.topics.length} in the alternative order`);

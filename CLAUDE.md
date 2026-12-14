@@ -34,6 +34,7 @@ Topic shape: `id`, `title`, `origin`, `source`, `answer`, `points`, optional `gr
 - `origin`: `slides` (covered by lectures), `partial` (lectures have only a diagram or short notes), `general` (not from the lectures). Never mark supplemented content as `slides`.
 - `source` names the lecture file and page.
 - Do not commit lecture PDFs or images from them.
+- `ordering.js` lists the topics in an alternative order with English titles (page `#/zoradenie`). It only refers to topic ids, so answers are never duplicated; one entry may join several topics.
 
 ## Rules
 

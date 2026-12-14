@@ -1,4 +1,3 @@
-import { topics } from "../data/index.js";
 import { el } from "./dom.js";
 import { getStatus, KNOWN, toggleStatus, UNKNOWN } from "./progress.js";
 import { topicBody, topicHeader } from "./topic-view.js";
@@ -18,11 +17,12 @@ function statusButton(topic, status, label, onChange) {
   return { button, sync };
 }
 
-function pagerLink(topic, label) {
-  return topic && el("a", { href: `#/tema/${topic.id}` }, `${label}: ${topic.number}. ${topic.title}`);
+function pagerLink({ path }, topic, label) {
+  return topic && el("a", { href: path + topic.id }, `${label}: ${topic.number}. ${topic.title}`);
 }
 
-export function renderLearn(id, onProgress) {
+export function renderLearn(list, id, onProgress) {
+  const { topics } = list;
   const index = topics.findIndex((topic) => topic.id === id);
   const topic = topics[index];
   const buttons = [];
@@ -38,15 +38,15 @@ export function renderLearn(id, onProgress) {
   return el(
     "article",
     { className: "topic" },
-    el("a", { className: "topic__back", href: "#/" }, "Všetky témy"),
+    el("a", { className: "topic__back", href: list.home }, "Všetky témy"),
     topicHeader(topic),
     topicBody(topic),
     el("div", { className: "actions" }, buttons.map(({ button }) => button)),
     el(
       "nav",
       { className: "pager", ariaLabel: "Susedné témy" },
-      pagerLink(topics[index - 1], "Predchádzajúca"),
-      pagerLink(topics[index + 1], "Ďalšia"),
+      pagerLink(list, topics[index - 1], "Predchádzajúca"),
+      pagerLink(list, topics[index + 1], "Ďalšia"),
     ),
   );
 }

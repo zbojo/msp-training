@@ -26,6 +26,16 @@
   font-size: 1.125rem;
 }
 
+.topic__subtitle {
+  margin: -1rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.topic .topic__part {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
 .topic__answer {
   margin: 0;
   font-size: 1.125rem;

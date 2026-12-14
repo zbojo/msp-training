@@ -7,6 +7,7 @@ import implementation from "./implementation.js";
 import testing from "./testing.js";
 import evaluation from "./evaluation.js";
 import itil from "./itil.js";
+import ordering from "./ordering.js";
 
 const orderedCategories = [
   metrics,
@@ -38,3 +39,21 @@ export const topics = categories.flatMap((category) => category.topics);
 export const overviews = categories
   .filter((category) => category.overview)
   .map((category) => ({ ...category.overview, category: category.title }));
+
+function orderedTopic([ids, title], index) {
+  const number = index + 1;
+  const parts = [ids].flat().map((id) => topics.find((topic) => topic.id === id));
+  if (parts.length === 1) return { ...parts[0], number, title, subtitle: parts[0].title };
+  return { id: ids.join("+"), number, title, category: parts[0].category, parts };
+}
+
+const orderedTopics = ordering.map(orderedTopic);
+
+// Browsable lists: `home` is the route of the list, `path` the prefix of its topics.
+export const mainList = { home: "#/", path: "#/tema/", groups: categories, topics };
+export const orderedList = {
+  home: "#/zoradenie",
+  path: "#/zoradenie/",
+  groups: [{ title: "Iné zoradenie", topics: orderedTopics }],
+  topics: orderedTopics,
+};
