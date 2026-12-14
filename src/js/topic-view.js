@@ -39,17 +39,10 @@ export function topicHeader(topic) {
   return [
     el("p", { className: "topic__category" }, topic.category),
     el("h1", {}, `${topic.number}. ${topic.title}`),
-    topic.subtitle && topic.subtitle !== topic.title && el("p", { className: "topic__subtitle" }, topic.subtitle),
   ];
 }
 
 export function topicBody(topic) {
-  if (topic.parts) {
-    return topic.parts.flatMap((part) => [
-      el("h2", { className: "topic__part" }, part.title),
-      ...topicBody(part),
-    ]);
-  }
   return [
     el("p", { className: "topic__answer" }, topic.answer),
     topic.graph && el(

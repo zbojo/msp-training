@@ -9,13 +9,11 @@ function normalize(text) {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
-function searchText({ title, subtitle, answer, points, parts }) {
-  if (parts) return normalize([title, ...parts.map(searchText)].join(" "));
-  return normalize([title, subtitle, answer, ...points.flat()].join(" "));
-}
-
 const searchIndex = new Map(
-  [...mainList.topics, ...orderedList.topics].map((topic) => [topic, searchText(topic)]),
+  [...mainList.topics, ...orderedList.topics].map((topic) => [
+    topic,
+    normalize([topic.title, topic.answer, ...topic.points.flat()].join(" ")),
+  ]),
 );
 
 // Accepts "12", "12." and "#12"; other numbers fall back to text search.

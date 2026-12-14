@@ -35,7 +35,7 @@ export function renderQuiz(onProgress) {
     const reveal = () => {
       const known = button("Viem", () => rate(KNOWN), true);
       article.replaceChildren(
-        ...topicHeader(topic).filter(Boolean),
+        ...topicHeader(topic),
         ...topicBody(topic).filter(Boolean),
         el("div", { className: "actions" }, known, button("Zopakovať", () => rate(UNKNOWN))),
       );
@@ -43,7 +43,7 @@ export function renderQuiz(onProgress) {
     };
 
     article.replaceChildren(
-      ...topicHeader(topic).filter(Boolean),
+      ...topicHeader(topic),
       el("p", { className: "quiz-hint" }, "Odpovedz nahlas 5 až 10 vetami, potom si odpoveď skontroluj."),
       el(
         "div",
